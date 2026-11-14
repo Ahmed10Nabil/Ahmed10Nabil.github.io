@@ -474,20 +474,6 @@ uidoc.ActiveView = view3D;</pre>
         <li><b>0 clashes</b> between framing members after automated checks</li>
         <li><b>Landscape</b>: graded toposolid, hardscape, fence, trees and shrubs</li>
       </ul>
-      <div class="code">
-        <div class="code-tab"><b>PlaceStuds.cs</b><span>sketch</span></div>
-<pre><span class="k">var</span> data = studs.Select(s =&gt;
-    <span class="k">new</span> FamilyInstanceCreationData(
-        s.Base, studType, level,
-        StructuralType.Column)).ToList();
-
-<span class="k">using</span> (<span class="k">var</span> t = <span class="k">new</span> Transaction(doc, <span class="s">"Frame Wall"</span>))
-{
-    t.Start();
-    doc.Create.NewFamilyInstances2(data);
-    t.Commit();
-}</pre>
-      </div>
     </div>
   </div>
   <div class="sheets" style="margin-top:28px">
